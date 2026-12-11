@@ -1,0 +1,23 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run line_fitting.py (cv-lab2)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/impl/fitting/line_fitting.py",
+            "python": "/Users/chalbeise/miniconda3/envs/cv-lab2/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "Run sfm.py (cv-lab2)",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/sfm.py",
+            "python": "/Users/chalbeise/miniconda3/envs/cv-lab2/bin/python",
+            "cwd": "${workspaceFolder}",
+            "console": "integratedTerminal"
+        }
+    ]
+}

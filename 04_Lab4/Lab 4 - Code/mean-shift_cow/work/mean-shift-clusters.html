@@ -1,0 +1,66 @@
+<section id="mean-shift-clusters">
+  <h2>Mean shift in one color dimension</h2>
+  <svg width="100%" height="84" role="img" aria-labelledby="mean-shift-description">
+    <title id="mean-shift-description">Nine color values moving along a number line</title>
+    <line x1="5%" x2="95%" y1="53" y2="53" stroke="var(--border)"></line>
+    <text x="5%" y="75" fill="var(--muted-foreground)" class="text-small">0</text>
+    <text x="95%" y="75" fill="var(--muted-foreground)" text-anchor="end" class="text-small">64</text>
+    <g data-points fill="var(--viz-series-1, var(--blue))"></g>
+  </svg>
+  <label class="form-label">Iteration <output data-step class="tabular-nums">0</output>
+    <input class="form-range" type="range" min="0" max="20" value="0">
+  </label>
+  <p data-result aria-live="polite"></p>
+</section>
+<script>
+(() => {
+  const root = document.getElementById('mean-shift-clusters');
+  const slider = root.querySelector('input');
+  const stepLabel = root.querySelector('[data-step]');
+  const result = root.querySelector('[data-result]');
+  const group = root.querySelector('[data-points]');
+  const description = root.querySelector('title');
+  const initial = [9.9, 12, 14.1, 29.9, 32, 34.1, 49.9, 52, 54.1];
+  const history = [initial];
+  for (let step = 0; step < 20; step++) {
+    const points = history[step];
+    history.push(points.map(point => {
+      let weightedSum = 0;
+      let totalWeight = 0;
+      for (const neighbor of points) {
+        const distance = (neighbor - point) / 2.5;
+        const weight = Math.exp(-distance * distance / 2);
+        weightedSum += weight * neighbor;
+        totalWeight += weight;
+      }
+      return weightedSum / totalWeight;
+    }));
+  }
+
+  const marks = initial.map((_, index) => {
+    const mark = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+    mark.setAttribute('cy', 17 + 13 * (index % 3));
+    mark.setAttribute('r', 4.5);
+    group.appendChild(mark);
+    return mark;
+  });
+
+  function render() {
+    const step = Number(slider.value);
+    const points = history[step];
+    stepLabel.value = step;
+    points.forEach((point, index) => {
+      marks[index].setAttribute('cx', (5 + 90 * point / 64) + '%');
+    });
+    const bins = new Set(points.map(point => Math.round(point / 4)));
+    description.textContent = 'Color values at iteration ' + step + ': ' +
+      points.map(point => point.toFixed(2)).join(', ');
+    result.textContent = step === 20
+      ? bins.size + ' final clusters'
+      : bins.size + ' occupied bins if rounded now';
+  }
+
+  slider.addEventListener('input', render);
+  render();
+})();
+</script>

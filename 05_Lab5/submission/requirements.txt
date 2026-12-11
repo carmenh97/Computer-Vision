@@ -1,0 +1,11 @@
+# Tested with Python 3.13, torch 2.15, opencv 5.0 and numpy 2.2 (November 2026).
+torch>=2.2
+torchvision>=0.17
+numpy>=1.26
+scipy>=1.11
+opencv-python>=4.8
+matplotlib>=3.8
+tqdm
+moviepy==1.0.3
+imageio-ffmpeg>=0.4.9
+flow-vis==0.1
